@@ -16,6 +16,8 @@ output{color:#fff;font:16px monospace}nav{margin:8px 0 18px}
 #grid .wall{background:#576678}#grid .mud{background:repeating-linear-gradient(130deg,#734926 0 4px,#935d30 4px 8px)}
 #grid .seen{background:#223f49}#grid .path{background:#8deccd;box-shadow:inset 0 0 0 2px #6ccebd}
 #grid .end{background:#ffb578;color:#0b1822;box-shadow:none}
+#grid .path{color:#112728}#grid .tip{outline:2px solid white;z-index:1}
+button:disabled{opacity:.45;cursor:default}nav[hidden]{display:none}
 #grid button:focus-visible,#grid button:hover{outline:2px solid white;z-index:1}
 footer{margin-top:16px;color:#b7c3d2;font-size:14px}label{display:flex;gap:6px;align-items:center}
 input{accent-color:#8deccd}
@@ -31,10 +33,16 @@ input{accent-color:#8deccd}
 <button data-tool="a" aria-pressed="false">Move A</button>
 <button data-tool="b" aria-pressed="false">Move B</button>
 <button id="clear">Clear</button><button id="example">Example</button>
+<button id="play">Try challenge</button>
+</nav>
+<nav aria-label="Challenge" id="challenge-tools" hidden>
+<button id="undo">Undo</button><button id="restart">Restart</button>
+<button id="reveal">Show solution</button><button id="editor">Back to editor</button>
+<small id="edition"></small>
 </nav>
 <div id="grid" aria-label="Map"></div>
-<footer><span>Paint the grid. Mint marks the cheapest route from A to B.</span>
+<footer><span id="help">Paint the grid. Mint marks the cheapest route from A to B.</span>
 <label><input id="visited" type="checkbox">Show explored tiles</label></footer>
 </main>
-<script src="route.js"></script><script src="map.js"></script>
+<script src="route.js"></script><script src="level.js"></script><script src="map.js"></script>
 </html>
